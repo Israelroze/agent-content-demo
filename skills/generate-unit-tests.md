@@ -6,7 +6,7 @@ tags: [testing, automation, jest, unit-tests]
 techStack: [typescript, jest]
 level: intermediate
 author: Platform Team
-version: "1.0"
+version: "1.1"
 ---
 
 # Generate Unit Tests
@@ -38,6 +38,11 @@ Given a function or module, generate comprehensive unit tests that cover:
 - Missing required parameters
 - Invalid combinations of valid parameters
 
+### Async & Side Effects
+- Test async functions with resolved and rejected promises
+- Mock external dependencies (APIs, databases, file system)
+- Verify side effects (function calls, state mutations)
+
 ## Output Format
 
 Generate tests using Jest with TypeScript:
@@ -53,3 +58,11 @@ describe('functionName', () => {
 ```
 
 Include clear test descriptions and inline comments explaining the test purpose.
+
+## Best Practices
+
+- Use `describe` blocks to group related tests
+- Use `beforeEach` / `afterEach` for shared setup and teardown
+- Keep each test focused on a single assertion
+- Name tests descriptively: `it('should return empty array when input is empty')`
+- Prefer `toEqual` for objects/arrays, `toBe` for primitives
