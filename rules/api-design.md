@@ -6,7 +6,7 @@ tags: [api, rest, http, design]
 techStack: [node, express, typescript]
 level: intermediate
 author: Backend Team
-version: "2.0"
+version: "2.1"
 ---
 
 # REST API Design Guidelines
@@ -39,6 +39,30 @@ version: "2.0"
 - `404` — Not Found
 - `409` — Conflict
 - `500` — Internal Server Error
+
+## Pagination
+
+Use cursor-based pagination for large collections:
+
+```
+GET /users?cursor=eyJpZCI6MTAwfQ&limit=25
+```
+
+Response:
+
+```json
+{
+  "data": [...],
+  "pagination": {
+    "next_cursor": "eyJpZCI6MTI1fQ",
+    "has_more": true
+  }
+}
+```
+
+- Default `limit` to 25, max 100
+- Return `has_more` boolean and `next_cursor` for the next page
+- Avoid offset-based pagination for large datasets (performance degrades)
 
 ## Error Format
 
